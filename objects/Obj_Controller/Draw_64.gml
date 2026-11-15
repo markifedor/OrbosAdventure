@@ -1,89 +1,71 @@
-
-
-if (room != DefaultRoom){
-    // 1. Define your normal target frame rate
-    var _normal_fps = 60;
-    var _slow_fps = 15; // 15 FPS = 4x slowdown (draws on 4s)
-    
-    // 2. Check if your debug key is held (e.g., TAB or CONTROL)
-    if (keyboard_check(vk_tab)) {
-        // Slow down game execution
-        game_set_speed(_slow_fps, gamespeed_fps);
-    } else {
-        // Restore normal execution speed
-        game_set_speed(_normal_fps, gamespeed_fps);
-    }
-    
-    var playerCount = player.in_use + copyPlayer.in_use;
-    if (playerCount >= 1){
-        var has_other_meter = false;
-        var is_left = true;
-        if (playerCount == 2){
-            has_other_meter = true;
-            drawSlimeMeter(copyPlayer, has_other_meter, !is_left, copyPlayerStepsMeter, meterUpdateTimer, copyPlayerGrowing, copyPlayerShrinking);
+if (room != DefaultRoom){ 
+    var _active = [];
+    for (var i = 0; i < array_length(meters); i++) {
+        if (meters[i].owner.in_use) {
+            array_push(_active, meters[i]);
+            lastPlayerInUse = i;
         }
-        var meterOwner = player;
-        var stepsVar = playerStepsMeter;
-        var growingVar = playerGrowing;
-        var shrinkingVar = playerShrinking;
-        if (!player.in_use and copyPlayer.in_use){
-            meterOwner = copyPlayer;
-            stepsVar = copyPlayerStepsMeter;
-            growingVar = copyPlayerGrowing;
-            shrinkingVar = copyPlayerShrinking;
-        }
-        drawSlimeMeter(meterOwner, has_other_meter, is_left, stepsVar, meterUpdateTimer, growingVar, shrinkingVar);
         
-        if (meterUpdateTimer == 0){
-            if (playerStepsMeter < player.steps) { 
-                playerStepsMeter++;
-                playerGrowing = true;
-                playerShrinking = false;
-            }
-            else if (playerStepsMeter > player.steps) { 
-                playerStepsMeter--; 
-                playerGrowing = false;
-                playerShrinking = true;
-            }
-            else {
-                playerGrowing = false;
-                playerShrinking = false;
-            }
-            
-            if (copyPlayerStepsMeter < copyPlayer.steps) { 
-                copyPlayerStepsMeter++;
-                copyPlayerGrowing = true;
-                copyPlayerShrinking = false;
-            }
-            else if (copyPlayerStepsMeter > copyPlayer.steps) { 
-                copyPlayerStepsMeter--; 
-                copyPlayerGrowing = false;
-                copyPlayerShrinking = true;
-            }
-            else {
-                copyPlayerGrowing = false;
-                copyPlayerShrinking = false;
-            }
-            
-            meterUpdateTimer = meterUpdateTime;
-        }
-        if (meterUpdateTimer > 0){
-            meterUpdateTimer--;
-        }
     }
     
+    var _count = array_length(_active);
+    if (_count > 0) {
+        var _has_other = (_count > 1);
+        
+        for (var i = 0; i < _count; i++) {
+            var _m = _active[i];
+            var _is_left = _has_other ? i == 0 : false;
+            var _showDiff = true;
+            
+            if (alarm[i] < 0 || _m.owner.is_dying) {
+                _m.diff = _m.owner.steps - _m.steps;
+                var _diff = _m.diff;
+                
+                if (_m.owner.is_dying){
+                    _showDiff = false;
+                }
+                
+                _m.steps += sign(_diff);
+                if (_diff != 0) {
+                    if (alarm[i] <= 0){
+                        alarm_set(i, meterAnimationTimeLength);
+                    }
+                }
+            }
+            
+            drawSlimeMeter(_m.owner, _has_other, _is_left, _m.steps, 1-alarm[i]/meterAnimationTimeLength, _m.diff, _showDiff);
+        }
+        
+    } else {
+        // Dead meter
+        var usedMeter = meters[lastPlayerInUse];
+        
+        if (alarm[lastPlayerInUse] <= 0 and usedMeter.diff >= 0){
+            alarm_set(lastPlayerInUse, meterAnimationTimeLength);
+            usedMeter.diff -= 1;
+        }
+        
+        drawSlimeMeter(usedMeter.owner, false, false, 0, 1-alarm[lastPlayerInUse]/meterAnimationTimeLength, usedMeter.diff);
+    }
     
     if (room == Room1) {
-        draw_text(view_wport/2, 200, "Move with WASD or Arrow Keys")
+        draw_text(view_wport/2, 200, "Move with WASD or Arrow Keys");
     }
     if (room == Room5) {
-        draw_text(view_wport/2, 200, "Press R to restart the level at any time")
+        draw_text(view_wport/2, 200, "Press R to restart the level at any time");
     }
     
-    //if (room == Room6 or room == Room7 or room == Room8) {
-    //    draw_text(view_wport/2, 200, player.is_slipping);
-    //}
+    if (roomNum >= 1) {
+        draw_set_halign(fa_left);
+        draw_text(view_wport-170, 60, "Move: WASD");
+        draw_set_halign(fa_center);
+    }
     
+    if (roomNum >= 5) {
+        draw_set_halign(fa_left);
+        draw_text(view_wport-170, 90, "Restart: R");
+        draw_set_halign(fa_center);
+    }
     
     if (roomNum < 10){
         tilemap_set(_overlay_tilemap_id, getTileIdOfDigit(roomNumOnes), roomLabelTileCoords[0], roomLabelTileCoords[1]);
@@ -106,6 +88,7 @@ if (room != DefaultRoom){
     if (roomFailed) {
         displayTextWithOverlay("Failure. Press R to restart.")
     }
+    
     if (roomFinished) {
         displayTextWithOverlay("Success! Press F to continue.")
     }    
@@ -127,7 +110,7 @@ if (room_jump_debug_on) {
     draw_set_halign(fa_center);
     
     // Press Enter to submit
-    if (keyboard_check_pressed(vk_enter) or alarm_get(0) <= 0) {
+    if (keyboard_check_pressed(vk_enter) or alarm_get(2) <= 0) {
         if (room_jump_input_buffer != "") {
             var _room_num = real(room_jump_input_buffer)
             var _target_room = asset_get_index("Room" + string(_room_num))
@@ -137,7 +120,7 @@ if (room_jump_debug_on) {
             }
             
             keyboard_string = ""
-            alarm_set(0, game_get_speed(gamespeed_fps)*1)
+            alarm_set(2, game_get_speed(gamespeed_fps)*1)
         }
     }
     

@@ -60,6 +60,7 @@
     {"id":{"name":"SlimeNumberFont","path":"fonts/SlimeNumberFont/SlimeNumberFont.yy",},},
     {"id":{"name":"ReadMe","path":"notes/ReadMe/ReadMe.yy",},},
     {"id":{"name":"Obj_Controller","path":"objects/Obj_Controller/Obj_Controller.yy",},},
+    {"id":{"name":"Obj_DiffText","path":"objects/Obj_DiffText/Obj_DiffText.yy",},},
     {"id":{"name":"Obj_Player","path":"objects/Obj_Player/Obj_Player.yy",},},
     {"id":{"name":"DefaultRoom","path":"rooms/DefaultRoom/DefaultRoom.yy",},},
     {"id":{"name":"Room1","path":"rooms/Room1/Room1.yy",},},

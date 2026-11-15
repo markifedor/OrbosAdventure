@@ -1,15 +1,18 @@
 if (!in_use){ return; }
 
-if (is_dying) {
-    changePlayerSteps(id, controller, steps div 2);
+if (steps <= 0) {
+    if (radius <= 0){
+        in_use = false;
+        if (!other_player.in_use){
+            controller.roomFailed = true;
+        }
+        return;
+    }
+    radius -= 1;
 }
 
-if (steps == 0) {
-    in_use = false;
-    if (!other_player.in_use){
-        controller.roomFailed = true;
-    }
-    return;
+if (is_dying) {
+    changePlayerSteps(id, controller, steps-2);
 }
 
 // Proccess inputs and add to buffer

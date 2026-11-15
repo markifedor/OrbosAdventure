@@ -67,17 +67,14 @@ function handleTargetTile(controller, player){
                 show_error($"Mirror shard at {targetTilePos} does not have a direction.", true);
             }
             
-            copyAllPlayerProperties(player, player.other_player);
+            copyAllPlayerProperties(player, other_player);
             
-            changePlayerSteps(player.other_player, controller, steps div 2);
+            changePlayerSteps(other_player, controller, steps div 2, true);
             if (steps mod 2 == 0){
-                changePlayerSteps(player, controller, steps div 2);
+                changePlayerSteps(player, controller, steps div 2, true);
             } else {
-                changePlayerSteps(player, controller, steps div 2 + 1); 
+                changePlayerSteps(player, controller, steps div 2 + 1, true);
             }
-            
-            controller.playerStepsMeter = controller.player.steps;
-            controller.copyPlayerStepsMeter = controller.copyPlayer.steps;
             
             switch(directionAllowSplit){
                 case "^":

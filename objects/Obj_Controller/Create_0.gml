@@ -35,20 +35,16 @@ _border_tilemap_id = layer_tilemap_get_id(_borderTiles_layer_id);
 TILE_HEIGHT = tilemap_get_tile_height(_tilemap_id);
 
 player = noone;
-playerStepsMeter = -1;
-playerGrowing = false;
-playerShrinking = false;
-
 copyPlayer = noone;
-copyPlayerStepsMeter = -1;
-copyPlayerGrowing = false;
-copyPlayerShrinking = false;
+lastPlayerInUse = noone;
+meters = [];
+
+meterUpdateTimeLength = game_get_speed(gamespeed_fps) div 6;
+
+meterAnimationTimeLength = game_get_speed(gamespeed_fps) div 4;
 
 roomFinished = false;
 roomFailed = false;
-
-meterUpdateTime = game_get_speed(gamespeed_fps) div 6;
-meterUpdateTimer = meterUpdateTime;
 
 selfUpdatingTilesCoords = ds_list_create();
 
@@ -96,4 +92,9 @@ for (var _gx = 0; _gx < _width; _gx++){
     }
 }    
 
+
+meters = [
+    { owner: player,     steps: player.steps, growing: false, shrinking: false, diff: 0},
+    { owner: copyPlayer, steps: copyPlayer.steps, growing: false, shrinking: false, diff: 0 }
+];
 player.ready = true

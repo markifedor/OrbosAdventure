@@ -129,7 +129,8 @@
         "name": "spike",
         "look": 12,
         "properties": {
-            "killsOnIn": true
+            "killsOnIn": true,
+            "slimedIn": true
         } 
     },
     "M": {

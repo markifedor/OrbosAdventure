@@ -1,8 +1,10 @@
-function drawSlimeMeter(player, has_other_meter, is_left, steps, timer, growing, shrinking){
+function drawSlimeMeter(player=noone, has_other_meter=false, is_left=false, steps=0, animProgress=0, diff=0, showDiff=false){
+    if (steps < 0) { steps = 0; }
+    
     var c_high_level = #41a38f;
     var lower_level_offset = 75;
     var hueDir = -1;
-    if (player.is_fiery){
+    if (player != noone and player.is_fiery){
         c_high_level = #5a99d8;
         lower_level_offset = 20;
         hueDir = 1;
@@ -21,20 +23,28 @@ function drawSlimeMeter(player, has_other_meter, is_left, steps, timer, growing,
         }
     }
     
+    if (animProgress < 1){
+        show_debug_message($"animProgress: {animProgress}");
+    }
+    
     // Draw Background
     var backgroundSize = 65;
-    if (growing){
-        backgroundSize += timer*3/5;
-    }
-    if (shrinking) {
-        backgroundSize -= timer*3/5;
+    var startBackgroundAnimation = 0.5;
+    if (animProgress >= startBackgroundAnimation){
+        var backgroundAnimProgress = (animProgress-startBackgroundAnimation)*(1+startBackgroundAnimation);
+        var backgroundSizeDiff = 5*sin(1/8*pi+backgroundAnimProgress*pi);
+        if (diff > 0){
+            backgroundSize += backgroundSizeDiff;
+        }
+        if (diff < 0) {
+            backgroundSize -= backgroundSizeDiff;
+        }   
     }
     
     var orboColors = getOrboColors(player);
     var draw_outline_color = color_shift_hsv(orboColors[0], 0, 0, -30);
     var draw_main_color    = orboColors[1];
     var draw_outer_color   = orboColors[2];
-    
     
      
     draw_set_color(draw_outline_color);
@@ -46,6 +56,14 @@ function drawSlimeMeter(player, has_other_meter, is_left, steps, timer, growing,
     // Draw Number
     
     draw_set_font(SlimeNumberFont);
+    
+    if (diff > 0 and animProgress < 0.8 and steps > 0){
+        steps -= 1;
+    }
+    if (diff < 0 and animProgress < 0.8){
+        steps += 1;
+    }
+    
     if (steps <= 1){
         draw_set_color(c_low_level);
     } else if (steps == 2){
@@ -56,6 +74,26 @@ function drawSlimeMeter(player, has_other_meter, is_left, steps, timer, growing,
         draw_set_colour(c_high_level);   
     }
     draw_text(x_pos, 70, $"{instance_exists(player) ? steps : 0}")
-    draw_set_colour(c_white);
+    
+    // Draw Diff
+    if (player != noone and showDiff){
+        if (diff != 0){
+            diff = sign(diff);
+            var offset = 90-90*animProgress;
+            draw_set_alpha(1-animProgress);
+            if (is_left) { offset *= -1; }
+            var draw_diff = diff;
+            if (draw_diff > 0) {
+                draw_diff = $"+{draw_diff}";
+                draw_set_color(c_green);
+            }
+            else{
+                draw_set_color(c_red);
+            }
+            draw_text(x_pos + offset, 70, draw_diff);
+        }
+    }
+    draw_set_alpha(1);
     draw_set_font(DebugFont);
+    draw_set_color(c_white);
 }
