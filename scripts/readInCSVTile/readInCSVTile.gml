@@ -50,8 +50,6 @@ function readInCSVTile(controller, _tile_csv, _gx, _gy){
                 _tile_struct[$ "properties"][$ "stepCount"] = stepCount;
                 
                 tilemap_set(_overlay_tilemap_id, getTileIdOfDigit(stepCount, true), _gx, _gy);
-                
-                ds_list_add(selfUpdatingTilesCoords, [_gx, _gy]);
             }
             
             if(!is_undefined(props[$ "splitsOnIn"])){
@@ -81,6 +79,17 @@ function readInCSVTile(controller, _tile_csv, _gx, _gy){
                 }
             }
             
+            if (!is_undefined(props[$ "createsWaterDir"])) {
+                var createsWaterDir = props[$ "createsWaterDir"];
+                if (string_length(_tile_csv) == 2) {
+                    createsWaterDir = string_char_at(_tile_csv, 2);
+                    _tile_struct = variable_clone(_tile_struct);
+                    props = _tile_struct[$ "properties"];
+                    props[$ "createsWaterDir"] = createsWaterDir;
+                    props[$ "selfUpdating"] = true;
+                }
+            }
+            
             if(!is_undefined(props[$ "roomLabel"])){
                 roomLabelTileCoords = [_gx, _gy];
                 tilemap_set(_tilemap_id, _tile_struct[$ "look"], _gx, _gy);
@@ -88,6 +97,10 @@ function readInCSVTile(controller, _tile_csv, _gx, _gy){
             else if (_tile_struct[$ "look"] != 1){
                 // Add background tile to each occupied tile that's not already the background tile
                 tilemap_set(_background_tilemap_id, 1, _gx, _gy);
+            }
+            
+            if (!is_undefined(props[$ "selfUpdating"]) and props[$ "selfUpdating"]){
+                ds_list_add(selfUpdatingTilesCoords, [_gx, _gy]);   
             }
         }
         

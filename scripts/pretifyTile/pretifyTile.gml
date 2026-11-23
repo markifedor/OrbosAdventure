@@ -26,40 +26,39 @@ function pretifyTile(controller, _gx, _gy){
         if (tileName == "room label"){
             return;
         }
+        if (roomNum != 23){
+            // --- VIGNETTE ---
+            var vignetteCenter = tileSetWidth*3+1;
+              
+            // Check if neighboring tiles are out of bounds
+            var vN  = doesTileMatch("", controller.tiles[# _gx,     _gy - 1]);
+            var vS  = doesTileMatch("", controller.tiles[# _gx,     _gy + 1]);
+            var vE  = doesTileMatch("", controller.tiles[# _gx + 1, _gy    ]);
+            var vW  = doesTileMatch("", controller.tiles[# _gx - 1, _gy    ]);
+            var vNW = doesTileMatch("", controller.tiles[# _gx - 1, _gy - 1]);
+            var vNE = doesTileMatch("", controller.tiles[# _gx + 1, _gy - 1]);
+            var vSW = doesTileMatch("", controller.tiles[# _gx - 1, _gy + 1]);
+            var vSE = doesTileMatch("", controller.tiles[# _gx + 1, _gy + 1]);
+              
+            // -- Selecting Vignette Tile Look --
+            if (vN && vW)
+                tilemap_set(_border_tilemap_id, vignetteCenter - tileSetWidth - 1, _gx, _gy); 
+            else if (vN && vE)
+                tilemap_set(_border_tilemap_id, vignetteCenter - tileSetWidth + 1, _gx, _gy);
+            else if (vS && vW)
+                tilemap_set(_border_tilemap_id, vignetteCenter + tileSetWidth - 1, _gx, _gy);
+            else if (vS && vE)  
+                tilemap_set(_border_tilemap_id, vignetteCenter + tileSetWidth + 1, _gx, _gy);
+            else if (vN)        
+                tilemap_set(_border_tilemap_id, vignetteCenter - tileSetWidth, _gx, _gy);
+            else if (vS)        
+                tilemap_set(_border_tilemap_id, vignetteCenter + tileSetWidth, _gx, _gy);
+            else if (vW)        
+                tilemap_set(_border_tilemap_id, vignetteCenter - 1, _gx, _gy);
+            else if (vE)        
+                tilemap_set(_border_tilemap_id, vignetteCenter + 1, _gx, _gy);
         
-        // --- VIGNETTE ---
-        var vignetteCenter = tileSetWidth*3+1;
-        
-        // Check if neighboring tiles are out of bounds
-        var vN  = doesTileMatch("", controller.tiles[# _gx,     _gy - 1]);
-        var vS  = doesTileMatch("", controller.tiles[# _gx,     _gy + 1]);
-        var vE  = doesTileMatch("", controller.tiles[# _gx + 1, _gy    ]);
-        var vW  = doesTileMatch("", controller.tiles[# _gx - 1, _gy    ]);
-        var vNW = doesTileMatch("", controller.tiles[# _gx - 1, _gy - 1]);
-        var vNE = doesTileMatch("", controller.tiles[# _gx + 1, _gy - 1]);
-        var vSW = doesTileMatch("", controller.tiles[# _gx - 1, _gy + 1]);
-        var vSE = doesTileMatch("", controller.tiles[# _gx + 1, _gy + 1]);
-
-        // -- Selecting Vignette Tile Look --
-                
-        if (vN && vW)       
-            tilemap_set(_border_tilemap_id, vignetteCenter - tileSetWidth - 1, _gx, _gy); 
-        else if (vN && vE)  
-            tilemap_set(_border_tilemap_id, vignetteCenter - tileSetWidth + 1, _gx, _gy);
-        else if (vS && vW)  
-            tilemap_set(_border_tilemap_id, vignetteCenter + tileSetWidth - 1, _gx, _gy);
-        else if (vS && vE)  
-            tilemap_set(_border_tilemap_id, vignetteCenter + tileSetWidth + 1, _gx, _gy);
-        else if (vN)        
-            tilemap_set(_border_tilemap_id, vignetteCenter - tileSetWidth, _gx, _gy);
-        else if (vS)        
-            tilemap_set(_border_tilemap_id, vignetteCenter + tileSetWidth, _gx, _gy);
-        else if (vW)        
-            tilemap_set(_border_tilemap_id, vignetteCenter - 1, _gx, _gy);
-        else if (vE)        
-            tilemap_set(_border_tilemap_id, vignetteCenter + 1, _gx, _gy);
-        
-        
+        }
         // --- Autotiling ---
          
         if (tileName != "wall"){

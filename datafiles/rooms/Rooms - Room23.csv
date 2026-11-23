@@ -1,0 +1,14 @@
+C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C
+C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C
+C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C
+C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C
+C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C
+C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C
+C,C,C,C,C,C,C,C,C,C,C,C,C,C,C,C
+Cv,Cv,Cv,Cv,Cv,Cv,Cv,Cv,Cv,Cv,Cv,Cv,Cv,Cv,Cv,Cv
+w,w,w,w,w,w,w,w,w,w,w,w,w,w,w,w
+O,O,O,O,O,W,O,O,O,O,O,O,O,O,M>,O
+O,O,O,O,W,W,W,O,O,O,M^,O,O,O,O,O
+OB,OB,O,O,W,W,W,O,O,O,O,O,O,M<,O,O
+OB,OB,O,O,W,W,W,O,O,O,Mv,O,O,O,O,O
+O,O,O,X,X,S2L,W,X,X,O,X,OI,OI,OI,OI,OI

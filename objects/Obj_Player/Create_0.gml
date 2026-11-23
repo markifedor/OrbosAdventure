@@ -1,6 +1,6 @@
-main_color = #09f2a0;
-outer_color = color_shift_hsv(main_color, 5, 5, -50);
-outline_color = color_shift_hsv(main_color, 8, 7, -85);
+main_color = #00EEAA;
+outer_color = color_shift_hsv(main_color, 4, -4, -30);
+outline_color = color_shift_hsv(main_color, 4, 8, -70);
 
 _tile_height = -1;
 _room_width = -1;
@@ -15,11 +15,12 @@ moveBuffer = ds_queue_create();
 
 steps = -1;
 radius = -1;
+avgRadius = 4;
 
 squish_counter = 0;
 _draw_y = y;
 slime_surf = -1;
-squishiness = .025;
+squishiness = .07;
 _xScale = 1;
 _yScale = 1;
 _y_offset = 0;

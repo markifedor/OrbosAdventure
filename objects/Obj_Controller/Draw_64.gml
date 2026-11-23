@@ -15,25 +15,27 @@ if (room != DefaultRoom){
         for (var i = 0; i < _count; i++) {
             var _m = _active[i];
             var _is_left = _has_other ? i == 0 : false;
-            var _showDiff = true;
+            var _showDiff = !_m.owner.is_dying;
+            var _doingDiff = _m.diff;
             
-            if (alarm[i] < 0 || _m.owner.is_dying) {
-                _m.diff = _m.owner.steps - _m.steps;
-                var _diff = _m.diff;
+            drawSlimeMeter(_m.owner, _has_other, _is_left, _m.steps, 1-alarm[i]/meterAnimationTimeLength, _doingDiff, _showDiff);
+            
+            if (alarm[i] <= 0 || _m.owner.is_dying) {
+                _m.steps += _m.diff;
+                var _diff = _m.owner.steps - _m.steps;
                 
-                if (_m.owner.is_dying){
-                    _showDiff = false;
+                if (alarm[i] <= 0 and _diff != 0) {
+                    alarm_set(i, meterAnimationTimeLength);
                 }
                 
-                _m.steps += sign(_diff);
-                if (_diff != 0) {
-                    if (alarm[i] <= 0){
-                        alarm_set(i, meterAnimationTimeLength);
-                    }
-                }
+                var compareDiff = abs(_diff);
+                
+                if (compareDiff > 2) { _doingDiff = _diff div 2;}
+                else { _doingDiff = sign(_diff); }
+                
+                _m.diff = _doingDiff;
             }
             
-            drawSlimeMeter(_m.owner, _has_other, _is_left, _m.steps, 1-alarm[i]/meterAnimationTimeLength, _m.diff, _showDiff);
         }
         
     } else {
@@ -54,35 +56,42 @@ if (room != DefaultRoom){
     if (room == Room5) {
         draw_text(view_wport/2, 200, "Press R to restart the level at any time");
     }
-    
-    if (roomNum >= 1) {
-        draw_set_halign(fa_left);
-        draw_text(view_wport-170, 60, "Move: WASD");
-        draw_set_halign(fa_center);
+    if (room == Room23) {
+        draw_set_font(EndFont);
+        draw_text(view_wport/2, 200, "You won the game! \n Press H to return to the home menu at any time!");
+        draw_set_font(DebugFont);
     }
     
-    if (roomNum >= 5) {
-        draw_set_halign(fa_left);
-        draw_text(view_wport-170, 90, "Restart: R");
-        draw_set_halign(fa_center);
-    }
+    if (roomNum != 23){
+        if (roomNum >= 1) {
+            draw_set_halign(fa_left);
+            draw_text(view_wport-170, 60, "Move: WASD");
+            draw_set_halign(fa_center);
+        }
     
-    if (roomNum < 10){
-        tilemap_set(_overlay_tilemap_id, getTileIdOfDigit(roomNumOnes), roomLabelTileCoords[0], roomLabelTileCoords[1]);
-    }
-    else { 
-        draw_sprite_part_ext(
-            tileset_sprite, 0, 
-            roomNumTens*TILE_HEIGHT, TILE_HEIGHT, TILE_HEIGHT, TILE_HEIGHT, 
-            roomLabelTileCoords[0]*TILE_HEIGHT + (TILE_HEIGHT * 1 / 2), roomLabelTileCoords[1]*TILE_HEIGHT + TILE_HEIGHT,
-            2, 2, c_white, 1
-        );
-        draw_sprite_part_ext(
-            tileset_sprite, 0, 
-            roomNumOnes*TILE_HEIGHT, TILE_HEIGHT, TILE_HEIGHT, TILE_HEIGHT, 
-            roomLabelTileCoords[0]*TILE_HEIGHT + (TILE_HEIGHT * 3 / 2), roomLabelTileCoords[1]*TILE_HEIGHT + TILE_HEIGHT,
-            2, 2, c_white, 1
-        );
+       if (roomNum >= 5) {
+           draw_set_halign(fa_left);
+           draw_text(view_wport-170, 90, "Restart: R");
+           draw_set_halign(fa_center);
+       }
+    
+       if (roomNum < 10){
+           tilemap_set(_overlay_tilemap_id, getTileIdOfDigit(roomNumOnes), roomLabelTileCoords[0], roomLabelTileCoords[1]);
+       }
+       else { 
+            draw_sprite_part_ext(
+                  tileset_sprite, 0, 
+                  roomNumTens*TILE_HEIGHT, TILE_HEIGHT, TILE_HEIGHT, TILE_HEIGHT, 
+                  roomLabelTileCoords[0]*TILE_HEIGHT + (TILE_HEIGHT * 1 / 2), roomLabelTileCoords[1]*TILE_HEIGHT + TILE_HEIGHT,
+                  2, 2, c_white, 1
+            );
+            draw_sprite_part_ext(
+                  tileset_sprite, 0, 
+                  roomNumOnes*TILE_HEIGHT, TILE_HEIGHT, TILE_HEIGHT, TILE_HEIGHT, 
+                  roomLabelTileCoords[0]*TILE_HEIGHT + (TILE_HEIGHT * 3 / 2), roomLabelTileCoords[1]*TILE_HEIGHT + TILE_HEIGHT,
+                  2, 2, c_white, 1
+            );
+        }
     }
     
     if (roomFailed) {

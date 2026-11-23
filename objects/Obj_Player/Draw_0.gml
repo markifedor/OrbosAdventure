@@ -8,29 +8,28 @@ if (steps < 2){
 else if (is_dying or is_wall_bumping){
     face_sprite = spr_face_pain;
 }
-else if (is_slipping){
+else if (is_slipping or steps > 16){
     face_sprite = spr_face_joyous;   
 }
 else if (is_fiery) {
-    face_sprite = spr_face_fiery;
+    face_sprite = spr_face_devilish;
 }
 else {
     face_sprite = spr_face_neutral;
 }
 
-if (!is_moving) {
-    squish_counter++;
+squish_counter++;
+if (!is_moving and steps > 1) {
     if (squish_counter mod 5 == 0) {
         var squish_amount = squishiness * cos(squish_counter * (2 * pi) / _target_fps);
         
         _xScale = 1 + squishiness + squish_amount;
         _yScale = 1 - squishiness - squish_amount;
-        _y_offset = -radius * (_yScale - 1);
-        _draw_y = y + _y_offset;
     }
-} else {
-    _draw_y = y + _y_offset;
+    _y_offset = 0;
 }
+_draw_y = y + _y_offset;
+
 
 var outlineSize;
 if (radius < 8) { outlineSize = 1; }
@@ -61,6 +60,7 @@ if (!surface_exists(slime_surf) || surface_get_width(slime_surf) < _surf_size) {
 // 4. Target Surface Rendering
 surface_set_target(slime_surf);
 draw_clear_alpha(c_black, 0);
+gpu_set_blendmode_ext_sepalpha(bm_src_alpha, bm_inv_src_alpha, bm_one, bm_inv_src_alpha);
 
 var orboColors = getOrboColors(id);
 var draw_outline_color = orboColors[0];
@@ -71,9 +71,19 @@ var draw_outer_color   = orboColors[2];
 var _bottom_y = _surf_size - outlineSize - 4;
 var _circle_y = _bottom_y - radius;
 
+var _prec = (radius > 16) ? radius : 16;
+if (_prec > 300) { _prec = 300; }
+
+// Draw outline ring
+draw_set_alpha(0.7);
 draw_set_color(draw_outline_color);
-draw_circle(_center_x, _circle_y, radius + outlineSize, false);
-draw_circle_colour(_center_x, _circle_y, radius, draw_main_color, draw_outer_color, false);
+draw_circle_ring(_center_x, _circle_y, radius, radius + outlineSize, _prec);
+
+draw_set_alpha(1);
+draw_circle_gradient_alpha(_center_x, _circle_y, radius, draw_main_color, 0.9, draw_outer_color, 0.85, 0.45, _prec);
+gpu_set_blendmode(bm_normal);
+
+draw_set_circle_precision(16);
 
 if (array_equals(dir, [ 1, 0])) { face_rot = 90;  }
 if (array_equals(dir, [ 0, 1])) { face_rot = 0;   }
@@ -89,9 +99,14 @@ surface_reset_target();
 draw_set_color(c_white);
 
 // 5. GPU Matrix World Transform
-var _matrix_prev = matrix_get(matrix_world);
+var _exaggeration = power(avgRadius / max(radius, 1), 0.45);
 
-var _matrix_transform = matrix_build(x, _draw_y, 0, 0, 0, _rotation*2, _xScale, _yScale, 1);
+var _draw_xScale = 1 + (_xScale - 1) * _exaggeration;
+var _draw_yScale = 1 + (_yScale - 1) * _exaggeration;
+var _draw_rot    = _rotation * _exaggeration;
+
+var _matrix_transform = matrix_build(x, _draw_y, 0, 0, 0, _draw_rot, _draw_xScale, _draw_yScale, 1);
+var _matrix_prev = matrix_get(matrix_world);
 matrix_set(matrix_world, _matrix_transform);
 
 draw_surface(slime_surf, -_center_x, -_bottom_y);

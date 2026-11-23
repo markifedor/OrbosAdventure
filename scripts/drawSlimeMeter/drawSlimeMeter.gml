@@ -23,9 +23,9 @@ function drawSlimeMeter(player=noone, has_other_meter=false, is_left=false, step
         }
     }
     
-    if (animProgress < 1){
-        show_debug_message($"animProgress: {animProgress}");
-    }
+    //if (animProgress < 1){
+        //show_debug_message($"animProgress: {animProgress}");
+    //}
     
     // Draw Background
     var backgroundSize = 65;
@@ -42,7 +42,7 @@ function drawSlimeMeter(player=noone, has_other_meter=false, is_left=false, step
     }
     
     var orboColors = getOrboColors(player);
-    var draw_outline_color = color_shift_hsv(orboColors[0], 0, 0, -30);
+    var draw_outline_color = color_shift_hsv(orboColors[0], 0, 0, -60);
     var draw_main_color    = orboColors[1];
     var draw_outer_color   = orboColors[2];
     
@@ -57,12 +57,12 @@ function drawSlimeMeter(player=noone, has_other_meter=false, is_left=false, step
     
     draw_set_font(SlimeNumberFont);
     
-    if (diff > 0 and animProgress < 0.8 and steps > 0){
-        steps -= 1;
-    }
-    if (diff < 0 and animProgress < 0.8){
-        steps += 1;
-    }
+    //if (diff > 0 and animProgress < 0.8 and steps > 0){
+        //steps -= 1;
+    //}
+    //if (diff < 0 and animProgress < 0.8){
+        //steps += 1;
+    //}
     
     if (steps <= 1){
         draw_set_color(c_low_level);
@@ -78,10 +78,11 @@ function drawSlimeMeter(player=noone, has_other_meter=false, is_left=false, step
     // Draw Diff
     if (player != noone and showDiff){
         if (diff != 0){
-            diff = sign(diff);
-            var offset = 90-90*animProgress;
+             var offset = 90-90*animProgress;
+            
             draw_set_alpha(1-animProgress);
             if (is_left) { offset *= -1; }
+            
             var draw_diff = diff;
             if (draw_diff > 0) {
                 draw_diff = $"+{draw_diff}";

@@ -36,7 +36,7 @@ function move_to_tile(controller, player) {
        }
         
         if (is_wall_bumping){
-            show_debug_message("Doing wall bump!");
+            //show_debug_message("Doing wall bump!");
             pos_curve_channel = "wallBump";
             if (abs(dir[1]) == 1){
                 xScale_curve_channel = "bump_yScale"
@@ -68,7 +68,7 @@ function move_to_tile(controller, player) {
             slippingProperty = "slipToNextTileFiery";
         }
         
-        show_debug_message($"slippingProperty: {slippingProperty}");
+        //show_debug_message($"slippingProperty: {slippingProperty}");
         
         var currentSlips = false
         if (!is_undefined(currentOverlayProps)){
@@ -84,11 +84,11 @@ function move_to_tile(controller, player) {
             }
         }
         
-        show_debug_message($"currentSlips: {currentSlips}");
-        show_debug_message($"targetSlips: {targetSlips}");
+        //show_debug_message($"currentSlips: {currentSlips}");
+        //show_debug_message($"targetSlips: {targetSlips}");
             
         if (targetSlips){
-            show_debug_message("we're slipping");
+            //show_debug_message("we're slipping");
             if (is_slipping){
                 pos_curve_channel = "iceContinue";
                 xScale_curve_channel = "iceContinue_xScale";
@@ -108,7 +108,7 @@ function move_to_tile(controller, player) {
         }    
     }
     
-    show_debug_message(player.pos_curve_channel);
+    //show_debug_message(player.pos_curve_channel);
     return true;
 }
 
@@ -121,7 +121,7 @@ function update_tile_movement(controller, player) {
             target_x = targetCoors[0];
             target_y = targetCoors[1];
             changedTarget = false;
-            show_debug_message($"{player} changed target to {targetTilePos}");
+            //show_debug_message($"{player} changed target to {targetTilePos}");
         }
         
         move_timer++;
@@ -174,7 +174,7 @@ function update_tile_movement(controller, player) {
                 handleEndMovementMechanics(controller, id);
                 
                 var playerNum = id == controller.player ? 1 : 2;
-                show_debug_message($"Player {playerNum} steps: {steps}"); 
+                //show_debug_message($"Player {playerNum} steps: {steps}"); 
                 return;
             }
             is_wall_bumping = false;

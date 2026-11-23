@@ -1,4 +1,11 @@
 function handleSelfUpdatingTiles(controller){
+    controller.waterCounter += 1;
+    if (controller.waterCounter > 3){
+        controller.waterCounter = 0;
+    } 
+    
+    show_debug_message($"waterCounter: {controller.waterCounter}");
+    
     with(controller){
         for (var i = 0; i < ds_list_size(selfUpdatingTilesCoords); i++){
             var _gx = selfUpdatingTilesCoords[| i][0];
@@ -47,6 +54,42 @@ function handleSelfUpdatingTiles(controller){
                     tilemap_set(_overlay_tilemap_id, getTileIdOfDigit(convertedProps[$ "stepCount"], convertedProps[$ "stepCountVisible"]), _gx, _gy);  
                     tilemap_set(_tilemap_id, convertedTile[$ "look"], _gx, _gy);
                 }    
+            }
+            
+            
+            if (controller.waterCounter != 3){
+                continue;
+            }
+            
+            if (random(5) < 3){
+                continue;
+            }
+            // Create Water
+            var createsWaterDir = props[$ "createsWaterDir"];
+            if (!is_undefined(createsWaterDir) and createsWaterDir != ""){
+                var _wx = _gx;
+                var _wy = _gy;
+                switch(createsWaterDir){
+                    case "^": _wy -= 1; break;
+                    case ">": _wx += 1; break;
+                    case "v": _wy += 1; break;
+                    case "<": _wx -= 1; break;
+                }
+                
+                if (_wx != _gx or _wy != _gy){
+                   var water = variable_clone(controller._csv_to_tile_struct[$ "W"]);
+                   if (tiles[#_wx, _wy].name == water.name){
+                       continue;
+                   }
+                   tiles[# _wx, _wy] = water;
+                   var convertedTile = tiles[# _wx, _wy];
+                   
+                   // Clear any overlay on the flooded tile
+                   overlayTiles[# _wx, _wy] = undefined;
+                   tilemap_set(_overlay_tilemap_id, 0, _wx, _wy);
+                   
+                   tilemap_set(_tilemap_id, convertedTile[$ "look"], _wx, _wy);
+                }
             }
         }
     }

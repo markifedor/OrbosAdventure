@@ -19,7 +19,9 @@
   "height":1024,
   "HTile":false,
   "layers":[
+    {"$GMImageLayer":"","%Name":"a13233ca-5373-4cb9-aa80-d50a598b9017","blendMode":0,"displayName":"Layer 2","isLocked":false,"name":"a13233ca-5373-4cb9-aa80-d50a598b9017","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
     {"$GMImageLayer":"","%Name":"7722363c-24f0-4184-b925-5ebc91f56821","blendMode":0,"displayName":"default","isLocked":false,"name":"7722363c-24f0-4184-b925-5ebc91f56821","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
+    {"$GMImageLayer":"","%Name":"e7051ff0-43d0-4756-b6c7-8276d1fd3b5a","blendMode":0,"displayName":"Layer 1","isLocked":false,"name":"e7051ff0-43d0-4756-b6c7-8276d1fd3b5a","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"spr_tileset_cave",
   "nineSlice":null,

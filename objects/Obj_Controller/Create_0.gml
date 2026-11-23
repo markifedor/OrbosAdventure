@@ -8,6 +8,13 @@ font_enable_effects(SlimeNumberFont, true, {
     outlineColour: #A5A5A5
 });
 
+font_enable_effects(EndFont, true, {
+    outlineEnable: true,
+    outlineDistance: 2,
+    outlineColour: #000000
+    
+});
+
 // Public Variables
 maxRoomWidth = 16;
 maxRoomHeight = 16;
@@ -47,6 +54,7 @@ roomFinished = false;
 roomFailed = false;
 
 selfUpdatingTilesCoords = ds_list_create();
+waterCounter = 0;
 
 roomLabelTileCoords = undefined;
 if (room != DefaultRoom){
@@ -98,3 +106,6 @@ meters = [
     { owner: copyPlayer, steps: copyPlayer.steps, growing: false, shrinking: false, diff: 0 }
 ];
 player.ready = true
+
+// Set water creation alarm
+waterCreateInterval = game_get_speed(gamespeed_fps)*5;

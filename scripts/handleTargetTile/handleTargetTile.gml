@@ -1,6 +1,6 @@
-function canMoveToTargetTile(controller, player){
+function canMoveToTargetTile(controller, player, ingorePosTargetTileEquivalence=false){
     with (player){
-        if (array_equals(targetTilePos, pos)){
+        if (!ingorePosTargetTileEquivalence and array_equals(targetTilePos, pos)){
             return false;
         }
         
@@ -32,9 +32,9 @@ function canMoveToTargetTile(controller, player){
     return true;
 }
 
-function handleTargetTile(controller, player){
+function handleTargetTile(controller, player, ingorePosTargetTileEquivalence=false){
     with (player) {
-        if (!canMoveToTargetTile(controller, player)){
+        if (!canMoveToTargetTile(controller, player, ingorePosTargetTileEquivalence)){
             return;
         }
         
@@ -159,7 +159,6 @@ function handleSlimingIn(controller, player){
             slimedIn = getTileProperty("slimedInFiery", targetTile, overlayExists, targetOverlayTile);
         }
         else{
-            
             slimedIn = getTileProperty("slimedIn", targetTile, overlayExists, targetOverlayTile);
         }
         
@@ -172,6 +171,14 @@ function handleSlimingIn(controller, player){
             controller.overlayTiles[# targetTilePos[0], targetTilePos[1]] = controller._csv_to_tile_struct[$ newOverlayTile];
             currentOverlayTile = controller.overlayTiles[# targetTilePos[0], targetTilePos[1]];
             tilemap_set(controller._overlay_tilemap_id, currentOverlayTile[$ "look"], targetTilePos[0], targetTilePos[1]);
+            
+            // If this tile just caught fire while other_player is standing/bumping on it, trigger tile entry on them
+            if (newOverlayTile == "B" and other_player.in_use and !other_player.is_travelling and array_equals(other_player.pos, targetTilePos)){
+                var _prevTarget = other_player.targetTilePos;
+                other_player.targetTilePos = targetTilePos;
+                handleTargetTile(controller, other_player, true);
+                other_player.targetTilePos = _prevTarget;
+            }
         }
     }
 }

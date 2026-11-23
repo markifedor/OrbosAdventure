@@ -34,11 +34,13 @@ if (!controller.roomFinished and !controller.roomFailed) {
     }
 }
 
+var currentTile = controller.tiles[# pos[0], pos[1]];
+var props = currentTile[$ "properties"];
+
 // Update move animation
 if(is_moving){
     update_tile_movement(controller, id);
     if(!is_moving and pos != pos_before_move){
-        var currentTile = controller.tiles[# pos[0], pos[1]]
         // Only update pos_before_move if tile you're on is safe
         if (is_undefined(currentTile[$ "properties"][$ "convertOnNotStepCount"])){
             pos_before_move = pos;
@@ -49,20 +51,23 @@ if(is_moving){
     return;
 }
 
-if (id == controller.player and other_player.in_use){
-    if (array_equals(other_player.pos, pos)){
-        changePlayerSteps(id, controller, steps + other_player.steps)
+if (id == controller.player and other_player.in_use and !is_moving and !other_player.is_moving) {
+    if (steps > 0 and other_player.steps > 0 and array_equals(other_player.pos, pos)) {
+        changePlayerSteps(id, controller, steps + other_player.steps);
+        is_fiery = is_fiery or other_player.is_fiery;
+        was_fiery_before_move = is_fiery;
         other_player.in_use = false;
+        targetTilePos = pos;
         handleSelfUpdatingTiles(controller);
     }
 }
+
 // Use buffered inputs
 if (!is_slipping and !controller.roomFinished and !controller.roomFailed) { 
     dir = [0, 0];
     if (ds_queue_size(moveBuffer) > 0){
         dir = ds_queue_dequeue(moveBuffer);
         targetTilePos = [pos[0]+dir[0], pos[1]+dir[1]];
-        
         if(!canMoveToTargetTile(controller, id)) {
             is_wall_bumping = true;
             

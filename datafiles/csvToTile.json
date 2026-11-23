@@ -53,8 +53,8 @@
         "name": "finish",
         "look": 2,
         "properties": {
-            "convertOnIn": "fL",
-            "convertOnInFiery": "OF",
+            "convertOnIn": "wL",
+            "convertOnInFiery": "OL",
             "overlay": true,
             "finish": true
         }
@@ -79,6 +79,7 @@
         "name": "door",
         "look": 8,
         "properties": {
+            "selfUpdating": true,
             "blockMovement": true,
             "convertOnStepCount": "d",
             "stepCount": -1,
@@ -89,6 +90,7 @@
         "name": "opened door",
         "look": 9,
         "properties": {
+            "selfUpdating": true,
             "ignoreSteps": true,
             "convertOnNotStepCount": "D",
             "stepCount": -1,
@@ -151,6 +153,15 @@
             "ignoreStepsFiery": true,
             "stepsIn": -1,
             "slimedInFiery": false
+        }
+    },
+    "C": {
+        "name": "sea",
+        "look":19,
+        "properties": {
+            "selfUpdating": false,
+            "blockMovement": true,
+            "createsWaterDir": ""
         }
     }
 }
