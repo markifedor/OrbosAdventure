@@ -28,9 +28,11 @@
   },
   "tileAnimationFrames":[
     {"$GMTileAnimation":"","%Name":"animation_2","frames":[17,18,],"name":"animation_2","resourceType":"GMTileAnimation","resourceVersion":"2.0",},
-    {"$GMTileAnimation":"","%Name":"animation_3","frames":[2,99,67,99,],"name":"animation_3","resourceType":"GMTileAnimation","resourceVersion":"2.0",},
+    {"$GMTileAnimation":"","%Name":"animation_3","frames":[99,99,67,67,99,99,2,2,],"name":"animation_3","resourceType":"GMTileAnimation","resourceVersion":"2.0",},
+    {"$GMTileAnimation":"","%Name":"animation_4","frames":[3,3,4,4,3,3,5,5,],"name":"animation_4","resourceType":"GMTileAnimation","resourceVersion":"2.0",},
+    {"$GMTileAnimation":"","%Name":"animation_5","frames":[11,77,109,141,11,11,11,11,11,11,11,11,11,11,11,11,],"name":"animation_5","resourceType":"GMTileAnimation","resourceVersion":"2.0",},
   ],
-  "tileAnimationSpeed":3.0,
+  "tileAnimationSpeed":6.0,
   "tileHeight":32,
   "tilehsep":0,
   "tilevsep":0,

@@ -14,6 +14,8 @@ function readInCSVTile(controller, _tile_csv, _gx, _gy){
             show_error("Undefined tile CSV id at (" + chr(ord("A")+_gx) + ", " + string(1+_gy) + ") of " + room_get_name(room) + ": \"" + _tile_csv + "\"", true);
         }
         
+        var look = 0;
+        
         var _overlay_struct = undefined;
         var overlay_look = 0;
         if (string_length(string_letters(_tile_csv)) >= 2){
@@ -22,7 +24,12 @@ function readInCSVTile(controller, _tile_csv, _gx, _gy){
                 if (!_overlay_struct[$ "properties"][$ "overlay"]){
                     show_error("Non-Overlay Tile placed in overlay slot at (" + chr(ord("A")+_gx) + ", " + string(1+_gy) + ") of " + room_get_name(room) + ": \"" + _tile_csv + "\"", true);
                 }
-                overlay_look = _overlay_struct[$ "look"];
+                overlay_look = getTileLook(_overlay_struct);
+                
+                var causesFieryEffect = _overlay_struct[$ "properties"][$ "causesFieryEffect"];
+                if (!is_undefined(causesFieryEffect) and causesFieryEffect){
+                    controller.fire_present = true;
+                }
             }
         }
         overlayTiles[# _gx, _gy] = _overlay_struct;
@@ -80,6 +87,7 @@ function readInCSVTile(controller, _tile_csv, _gx, _gy){
             }
             
             if (!is_undefined(props[$ "createsWaterDir"])) {
+                controller.sea_present = true;
                 var createsWaterDir = props[$ "createsWaterDir"];
                 if (string_length(_tile_csv) == 2) {
                     createsWaterDir = string_char_at(_tile_csv, 2);
@@ -90,11 +98,13 @@ function readInCSVTile(controller, _tile_csv, _gx, _gy){
                 }
             }
             
+            look = getTileLook(_tile_struct);
+            
             if(!is_undefined(props[$ "roomLabel"])){
                 roomLabelTileCoords = [_gx, _gy];
-                tilemap_set(_tilemap_id, _tile_struct[$ "look"], _gx, _gy);
+                tilemap_set(_tilemap_id, look, _gx, _gy);
             }
-            else if (_tile_struct[$ "look"] != 1){
+            else if (look != 1){
                 // Add background tile to each occupied tile that's not already the background tile
                 tilemap_set(_background_tilemap_id, 1, _gx, _gy);
             }
@@ -105,6 +115,6 @@ function readInCSVTile(controller, _tile_csv, _gx, _gy){
         }
         
         tiles[# _gx, _gy] = _tile_struct;
-        tilemap_set(_tilemap_id, _tile_struct[$ "look"], _gx, _gy);
+        tilemap_set(_tilemap_id, look, _gx, _gy);
     }
 }

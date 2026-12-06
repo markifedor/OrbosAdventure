@@ -19,7 +19,7 @@ function pretifyTile(controller, _gx, _gy){
          
         var tileSetWidth = 32;
         
-        var baseLook = controller.tiles[# _gx, _gy][$ "look"];
+        var baseLook = getTileLook(controller.tiles[# _gx, _gy]);
         var tileName = controller.tiles[# _gx, _gy][$ "name"];
         
         

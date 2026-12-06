@@ -35,10 +35,10 @@ function handleSelfUpdatingTiles(controller){
                     shouldConvert = !shouldConvert;
                     convertTo = props[$ "convertOnNotStepCount"];
                     
-                    if (shouldConvert and playerExists and array_equals(player.pos, [_gx, _gy])){
+                    if (shouldConvert and playerExists and array_equals(player.targetTilePos, [_gx, _gy])){
                         player.targetTilePos = player.pos_before_move;
                         move_to_tile(controller, player);
-                    } else if (shouldConvert and copyPlayerExists and array_equals(copyPlayer.pos, [_gx, _gy])){
+                    } else if (shouldConvert and copyPlayerExists and array_equals(copyPlayer.targetTilePos, [_gx, _gy])){
                         copyPlayer.targetTilePos = copyPlayer.pos_before_move;
                         move_to_tile(controller, copyPlayer);
                     }
@@ -52,7 +52,15 @@ function handleSelfUpdatingTiles(controller){
                     var convertedProps = convertedTile[$ "properties"];
                     
                     tilemap_set(_overlay_tilemap_id, getTileIdOfDigit(convertedProps[$ "stepCount"], convertedProps[$ "stepCountVisible"]), _gx, _gy);  
-                    tilemap_set(_tilemap_id, convertedTile[$ "look"], _gx, _gy);
+                    tilemap_set(_tilemap_id, getTileLook(convertedTile), _gx, _gy);
+                    
+                    if (convertTo = "D"){
+                        play_room_sfx(DoorRaise, _gx*room_width, _gy*room_height, 1, 1, 30);
+                    }
+                    
+                    if (convertTo = "d"){
+                        play_room_sfx(DoorLower, _gx*room_width, _gy*room_height, 1, 1, 30);
+                    }
                 }    
             }
             
@@ -88,7 +96,7 @@ function handleSelfUpdatingTiles(controller){
                    overlayTiles[# _wx, _wy] = undefined;
                    tilemap_set(_overlay_tilemap_id, 0, _wx, _wy);
                    
-                   tilemap_set(_tilemap_id, convertedTile[$ "look"], _wx, _wy);
+                   tilemap_set(_tilemap_id, getTileLook(convertedTile), _wx, _wy);
                 }
             }
         }

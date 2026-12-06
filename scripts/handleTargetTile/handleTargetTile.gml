@@ -4,6 +4,14 @@ function canMoveToTargetTile(controller, player, ingorePosTargetTileEquivalence=
             return false;
         }
         
+        if (targetTilePos[0] < 0 or targetTilePos[0] >= ds_grid_width(controller.tiles)){
+            return false;
+        }
+        
+        if (targetTilePos[1] < 0 or targetTilePos[1] >= ds_grid_height(controller.tiles)){
+            return false;
+        }
+             
         var targetTile = controller.tiles[# targetTilePos[0], targetTilePos[1]]
         if (typeof(targetTile) != "struct"){
             return false;
@@ -40,12 +48,12 @@ function handleTargetTile(controller, player, ingorePosTargetTileEquivalence=fal
         
         // Obtain Tile
         
-        var tileVars = getTile(controller, player.targetTilePos);
-        var targetTile = tileVars[0];
-        var props = tileVars[1];
-        var overlayExists = tileVars[2];
-        var targetOverlayTile = tileVars[3];
-        var overlayProps = tileVars[4];
+        tileVars = getTile(controller, player.targetTilePos);
+        targetTile = tileVars[0];
+        props = tileVars[1];
+        overlayExists = tileVars[2];
+        targetOverlayTile = tileVars[3];
+        overlayProps = tileVars[4];
         
         var ignoreSteps = getTileProperty("ignoreSteps", targetTile, overlayExists, targetOverlayTile);
         
@@ -58,6 +66,7 @@ function handleTargetTile(controller, player, ingorePosTargetTileEquivalence=fal
         var killsOnIn = getTileProperty("killsOnIn", targetTile, overlayExists, targetOverlayTile);
         if (!is_undefined(killsOnIn) and killsOnIn){
             is_dying = true;
+            play_room_sfx(Hurt, pos[0]*room_width, pos[1]*room_height, 1, 1, 100, true);
         }
         
         var splitsOnIn = props[$ "splitsOnIn"];
@@ -66,6 +75,7 @@ function handleTargetTile(controller, player, ingorePosTargetTileEquivalence=fal
             if (is_undefined(directionAllowSplit)){
                 show_error($"Mirror shard at {targetTilePos} does not have a direction.", true);
             }
+            play_room_sfx(Split, pos[0]*room_width, pos[1]*room_height, 1, 1, 100, true);
             
             copyAllPlayerProperties(player, other_player);
             
@@ -101,15 +111,20 @@ function handleTargetTile(controller, player, ingorePosTargetTileEquivalence=fal
             return;
         }
         
-        var ignoreConvertOnIn = false; 
-        var causesFieryEffect = getTileProperty("causesFieryEffect", targetTile, overlayExists, targetOverlayTile);
+         var causesFieryEffect = getTileProperty("causesFieryEffect", targetTile, overlayExists, targetOverlayTile);
         if (!is_undefined(causesFieryEffect) and causesFieryEffect){
-            if (player.is_fiery){
-                ignoreConvertOnIn = true;
-            }
-            else{
+            if (!player.is_fiery){
                 player.is_fiery = true;
+                play_room_sfx(CatchFire, targetTilePos[0]*room_width, targetTilePos[1]*room_height, 1, 1, 50);
             }
+        }
+        
+        // Handle Level Finish
+        if (player.steps > 0 and overlayExists and !is_undefined(overlayProps[$ "finish"]) and overlayProps[$ "finish"]){
+            controller.roomFinished = true;
+            targetTile = variable_clone(targetTile);
+            props[$ "convertOnIn"] = overlayProps[$ "convertOnIn"]
+                        play_room_sfx(LevelComplete, pos[0]*room_width, pos[1]*room_height, 1, 1, 255);
         }
         
         var convertOnInFiery = getTileProperty("convertOnInFiery", targetTile, overlayExists, targetOverlayTile);
@@ -119,6 +134,12 @@ function handleTargetTile(controller, player, ingorePosTargetTileEquivalence=fal
                 player.is_fiery = false;
             }
             readInCSVTile(controller, convertOnInFiery, targetTilePos[0], targetTilePos[1]);
+            if (overlayExists and targetOverlayTile[$ "name"] == "iced"){
+                play_room_sfx(Melt, targetTilePos[0]*room_width, targetTilePos[1]*room_height, 1, 1, 75, true);
+            }
+            if (targetTile[$ "name"] == "shallow water"){
+                play_room_sfx(Evaporate, targetTilePos[0]*room_width, targetTilePos[1]*room_height, 1, 1, 75, true);
+            }
             handleTargetTile(controller, player);
             return;
         }
@@ -128,25 +149,16 @@ function handleTargetTile(controller, player, ingorePosTargetTileEquivalence=fal
             changePlayerSteps(player, controller, player.steps + stepsIn);
         }
         
-        // Handle Level Finish
-        if (player.steps > 0 and overlayExists and !is_undefined(overlayProps[$ "finish"]) and overlayProps[$ "finish"]){
-            controller.roomFinished = true;
-            targetTile = variable_clone(targetTile);
-            props[$ "convertOnIn"] = overlayProps[$ "convertOnIn"]
-        }
-        
-        var convertOnIn = getTileProperty("convertOnIn", targetTile, overlayExists, targetOverlayTile);
-        if (!is_undefined(convertOnIn) and !ignoreConvertOnIn){
-            readInCSVTile(controller, convertOnIn, targetTilePos[0], targetTilePos[1]);
-            tileVars = getTile(controller, player.targetTilePos);
-        }
-        
         return true;
     }
 }
 
-function handleSlimingIn(controller, player){
-    with (player) {
+function handleConvertOnIn(controller, player){
+    with (player){
+        if (player.is_fiery) {
+            return;
+        }
+        
         var targetTile = controller.tiles[# targetTilePos[0], targetTilePos[1]];
         var targetOverlayTile = controller.overlayTiles[# targetTilePos[0], targetTilePos[1]];
         var overlayExists = false;
@@ -154,31 +166,62 @@ function handleSlimingIn(controller, player){
             overlayExists = true;
         }
         
+        var convertOnIn = getTileProperty("convertOnIn", targetTile, overlayExists, targetOverlayTile);
+        if (!is_undefined(convertOnIn)){
+            readInCSVTile(controller, convertOnIn, targetTilePos[0], targetTilePos[1]);
+            if (targetTile[$ "name"] == "shallow water"){
+                play_room_sfx(Suck, targetTilePos[0]*room_width, targetTilePos[1]*room_height, 1, 1.6, 80);
+            }
+            
+            tileVars = getTile(controller, player.targetTilePos);
+        }    
+    }
+}
+
+function handleSlimingIn(controller, player){
+    with (player) {
+        if (typeof(targetOverlayTile) == "struct"){
+            overlayExists = true;
+        }
+        
         var slimedIn;
-        if (was_fiery_before_move){
+        if (is_fiery){
             slimedIn = getTileProperty("slimedInFiery", targetTile, overlayExists, targetOverlayTile);
         }
         else{
             slimedIn = getTileProperty("slimedIn", targetTile, overlayExists, targetOverlayTile);
         }
         
-        var newOverlayTile = "L";
+        var newOverlayTileCode = "L";
         if (is_fiery){
-            newOverlayTile = "B";
+            newOverlayTileCode = "B";
+        }
+        
+        var newOverlayTile = controller._csv_to_tile_struct[$ newOverlayTileCode];
+        
+        if (overlayExists and targetOverlayTile[$ "name"] == newOverlayTile[$ "name"]){
+            return;
         }
         
         if(!is_undefined(slimedIn) and slimedIn){
-            controller.overlayTiles[# targetTilePos[0], targetTilePos[1]] = controller._csv_to_tile_struct[$ newOverlayTile];
+            controller.overlayTiles[# targetTilePos[0], targetTilePos[1]] = newOverlayTile;
             currentOverlayTile = controller.overlayTiles[# targetTilePos[0], targetTilePos[1]];
-            tilemap_set(controller._overlay_tilemap_id, currentOverlayTile[$ "look"], targetTilePos[0], targetTilePos[1]);
+            tilemap_set(controller._overlay_tilemap_id, getTileLook(currentOverlayTile), targetTilePos[0], targetTilePos[1]);
+            if (newOverlayTileCode == "L"){
+                play_room_sfx(Plop, targetTilePos[0]*room_width, targetTilePos[1]*room_height, 1, 1, 200);
+            }
+            if (newOverlayTileCode == "B"){
+                play_room_sfx(CatchFire, targetTilePos[0]*room_width, targetTilePos[1]*room_height, 1, 1, 200);
+            }
             
             // If this tile just caught fire while other_player is standing/bumping on it, trigger tile entry on them
-            if (newOverlayTile == "B" and other_player.in_use and !other_player.is_travelling and array_equals(other_player.pos, targetTilePos)){
+            if (newOverlayTileCode == "B" and other_player.in_use and !other_player.is_travelling and array_equals(other_player.pos, targetTilePos)){
                 var _prevTarget = other_player.targetTilePos;
                 other_player.targetTilePos = targetTilePos;
                 handleTargetTile(controller, other_player, true);
                 other_player.targetTilePos = _prevTarget;
             }
+            tileVars = getTile(controller, targetTilePos);
         }
     }
 }

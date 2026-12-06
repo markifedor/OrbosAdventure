@@ -15,6 +15,16 @@ font_enable_effects(EndFont, true, {
     
 });
 
+roomNum = -1;
+if (room != DefaultRoom){
+    roomNum = int64(string_digits(room_get_name(room)));
+    roomNumOnes = roomNum mod 10;
+    roomNumTens = roomNum div 10;
+}
+
+lastRoomNum = int64(string_digits(room_get_name(room_previous(room_last))));
+_lighting = get_outdoor_daylight_colors(roomNum);
+
 // Public Variables
 maxRoomWidth = 16;
 maxRoomHeight = 16;
@@ -41,6 +51,10 @@ _border_tilemap_id = layer_tilemap_get_id(_borderTiles_layer_id);
 
 TILE_HEIGHT = tilemap_get_tile_height(_tilemap_id);
 
+is_cave_room = tileset_name = "tileset_cave";
+fire_present = false;
+sea_present = false;
+
 player = noone;
 copyPlayer = noone;
 lastPlayerInUse = noone;
@@ -57,11 +71,7 @@ selfUpdatingTilesCoords = ds_list_create();
 waterCounter = 0;
 
 roomLabelTileCoords = undefined;
-if (room != DefaultRoom){
-    roomNum = string_digits(room_get_name(room));
-    roomNumOnes = roomNum mod 10;
-    roomNumTens = roomNum div 10;
-}
+
 // Debug
 room_jump_debug_on = false;
 room_jump_input_buffer = "";
@@ -109,3 +119,50 @@ player.ready = true
 
 // Set water creation alarm
 waterCreateInterval = game_get_speed(gamespeed_fps)*5;
+
+// Create the reverb effect and attach it to the main audio bus
+cave_reverb = audio_effect_create(AudioEffectType.Reverb1);
+cave_reverb.size = 0.75;   // 0.0 to 1.0 (room/cave size)
+cave_reverb.damp = 0.4;    // 0.0 to 1.0 (high-frequency damping)
+cave_reverb.mix  = 0.35;   // 0.0 (dry) to 1.0 (100% wet)
+
+audio_bus_main.effects[0] = cave_reverb;
+
+// Create a separate dry bus + emitter for Ambience_Cave so it bypasses reverb
+dry_bus     = audio_bus_create();
+dry_emitter = audio_emitter_create();
+audio_emitter_bus(dry_emitter, dry_bus);
+
+// Enable reverb on audio_bus_main ONLY when in a cave room
+cave_reverb.bypass = !is_cave_room;
+
+if (is_cave_room) {
+    audio_stop_sound(Ambience_Canyon);
+    if (!audio_is_playing(Ambience_Cave)) {
+        audio_play_sound_on(dry_emitter, Ambience_Cave, true, 10);
+    }
+}
+else {
+    audio_stop_sound(Ambience_Cave);
+    if (!audio_is_playing(Ambience_Canyon)) {
+        audio_play_sound(Ambience_Canyon, 10, true);
+    }
+}
+
+if (fire_present) {
+    if (!audio_is_playing(Ambience_Fire)) {
+        audio_play_sound(Ambience_Fire, 15, true);
+    }
+}
+else {
+    audio_stop_sound(Ambience_Fire);
+}
+
+if (sea_present) {
+    if (!audio_is_playing(Ambience_Water)) {
+        audio_play_sound(Ambience_Water, 12, true);
+    }
+}
+else {
+    audio_stop_sound(Ambience_Water);
+}

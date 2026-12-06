@@ -5,6 +5,7 @@ if (steps <= 0) {
         in_use = false;
         if (!other_player.in_use){
             controller.roomFailed = true;
+            play_room_sfx(LevelFailed, pos[0]*room_width, pos[1]*room_height, 1, 1, 255);
         }
         return;
     }
@@ -51,8 +52,9 @@ if(is_moving){
     return;
 }
 
-if (id == controller.player and other_player.in_use and !is_moving and !other_player.is_moving) {
+if (id == controller.player and other_player.in_use) {
     if (steps > 0 and other_player.steps > 0 and array_equals(other_player.pos, pos)) {
+        play_room_sfx(Combine, pos[0]*room_width, pos[1]*room_height, 1, 1, 100, true);
         changePlayerSteps(id, controller, steps + other_player.steps);
         is_fiery = is_fiery or other_player.is_fiery;
         was_fiery_before_move = is_fiery;

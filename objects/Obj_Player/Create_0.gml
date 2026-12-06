@@ -1,6 +1,7 @@
 main_color = #00EEAA;
 outer_color = color_shift_hsv(main_color, 4, -4, -30);
 outline_color = color_shift_hsv(main_color, 4, 8, -70);
+shadow_color = color_shift_hsv(main_color, -4, 50, -200);
 
 _tile_height = -1;
 _room_width = -1;

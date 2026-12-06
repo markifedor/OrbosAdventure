@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"Ambience_Fire",
+  "audioGroupId":{
+    "name":"audiogroup_default",
+    "path":"audiogroups/audiogroup_default",
+  },
+  "bitDepth":1,
+  "channelFormat":1,
+  "compression":0,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":59.953106,
+  "exportDir":"",
+  "name":"Ambience_Fire",
+  "parent":{
+    "name":"Sounds",
+    "path":"folders/Sounds.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"Ambience_Fire.wav",
+  "volume":0.05,
+}

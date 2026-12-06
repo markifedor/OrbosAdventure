@@ -1,3 +1,5 @@
+// NOT USED ANYMORE
+
 function handleCurrentTile(controller, player){
     var currentTile = controller.tiles[# player.pos[0], player.pos[1]];
     var currentOverlayTile = controller.overlayTiles[# player.pos[0], player.pos[1]];

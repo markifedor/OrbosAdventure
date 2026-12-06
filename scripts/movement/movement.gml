@@ -6,7 +6,7 @@ function move_to_tile(controller, player) {
         is_moving = true;
         is_travelling = true;
         move_timer = 0;
-        move_duration = 13;
+        move_duration = 15;
         pos_curve_asset = Curve_Move;
         pos_curve_channel = "move";
         
@@ -27,7 +27,12 @@ function move_to_tile(controller, player) {
         target_y = targetCoors[1];
         
         var _next_dir = ds_queue_head(moveBuffer);
-        if (!ds_queue_empty(moveBuffer) && array_equals(_next_dir, dir)) {
+        if (!ds_queue_empty(moveBuffer) && array_equals(_next_dir, dir)) { 
+            if (is_wall_bumping) {
+                is_moving = false;
+                is_travelling = false;
+                return;
+            }
             pos_curve_channel = "iceContinue";
             xScale_curve_channel = "iceContinue_xScale";
             yScale_curve_channel = "iceContinue_yScale";
@@ -48,6 +53,9 @@ function move_to_tile(controller, player) {
             rotation_curve_channel = "bump_rotation"
             is_travelling = false;
             is_slipping = false;
+            move_duration = 20;
+            
+            play_room_sfx(Bonk, pos[0]*room_width, pos[1]*room_height, 1, 1, 40, true);
             return true;
         }
         
@@ -97,6 +105,7 @@ function move_to_tile(controller, player) {
                 move_duration = 4;
             }
             else {
+                play_room_sfx(Step_Ice, pos[0]*room_width, pos[1]*room_height, 2.4, 1, 30, true);
                 pos_curve_channel = "iceMoveStart";
                 is_slipping = true;
                 move_duration = 8;
@@ -105,7 +114,8 @@ function move_to_tile(controller, player) {
         else if (currentSlips){
             pos_curve_channel = "iceMoveEnd";
             is_slipping = false;
-        }    
+        }
+        
     }
     
     //show_debug_message(player.pos_curve_channel);
@@ -143,18 +153,27 @@ function update_tile_movement(controller, player) {
         _rotation = dir[0] * animcurve_channel_evaluate(_rotation_channel, _progress);    
         
         
-        if (is_travelling and move_timer == int64(move_duration*.1)){
-            // Trigger out mechanics
-            handleCurrentTile(controller, id);
+        if (move_timer == 1){
+            if (is_slipping){}
+            else if (is_fiery){
+                play_room_sfx(Step_Fire, pos[0]*room_width, pos[1]*room_height, random(.6)+1.2, 1, 30, true);
+            } else {
+                play_room_sfx(Step, pos[0]*room_width, pos[1]*room_height, random(.6)+1, 1, 30, true);   
+            }
         }
         
-        if (is_travelling and move_timer == int64(move_duration*.5)){
+        if (is_travelling and move_timer == int64(move_duration*.2)){
             // Trigger in mechanics
             handleTargetTile(controller, id);
             start_y = y - (dir[1] * _pos_curve_val * controller.TILE_HEIGHT);
         }
         
-        if (is_travelling and move_timer == int64(move_duration*.7)){
+        if (is_travelling and move_timer == int64(move_duration*.5)){
+            // Trigger Convert on In
+            handleConvertOnIn(controller, id);
+        }
+        
+        if (is_travelling and move_timer == int64(move_duration*.9)){
             // Trigger sliming
             handleSlimingIn(controller, id);
         }

@@ -31,7 +31,7 @@ if (room != DefaultRoom){
                 var compareDiff = abs(_diff);
                 
                 if (compareDiff > 2) { _doingDiff = _diff div 2;}
-                else { _doingDiff = sign(_diff); }
+                else { _doingDiff = _diff; }
                 
                 _m.diff = _doingDiff;
             }
