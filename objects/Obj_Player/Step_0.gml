@@ -2,10 +2,14 @@ if (!in_use){ return; }
 
 if (steps <= 0) {
     if (radius <= 0){
+        if (in_use == true){
+            audio_play_sound(Death, 100, false, 1, 0, random_range(0.9, 1.1));
+        }
         in_use = false;
         if (!other_player.in_use){
             controller.roomFailed = true;
-            play_room_sfx(LevelFailed, pos[0]*room_width, pos[1]*room_height, 1, 1, 255);
+            audio_stop_sound(LevelFailed);
+            audio_play_sound(LevelFailed, 255, false);
         }
         return;
     }
@@ -17,7 +21,7 @@ if (is_dying) {
 }
 
 // Proccess inputs and add to buffer
-if (!controller.roomFinished and !controller.roomFailed) {
+if (!controller.roomFinished and !controller.roomFailed and ds_queue_size(moveBuffer) < 3) {
     if (keyboard_check_released(ord("D")) or keyboard_check_released(vk_right)) {
         ds_queue_enqueue(moveBuffer, [1, 0]);
     }
@@ -54,7 +58,7 @@ if(is_moving){
 
 if (id == controller.player and other_player.in_use) {
     if (steps > 0 and other_player.steps > 0 and array_equals(other_player.pos, pos)) {
-        play_room_sfx(Combine, pos[0]*room_width, pos[1]*room_height, 1, 1, 100, true);
+        audio_play_sound(Combine, 100, false);
         changePlayerSteps(id, controller, steps + other_player.steps);
         is_fiery = is_fiery or other_player.is_fiery;
         was_fiery_before_move = is_fiery;

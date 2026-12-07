@@ -22,5 +22,5 @@
   "resourceVersion":"2.0",
   "sampleRate":44100,
   "soundFile":"Evaporate.wav",
-  "volume":0.26,
+  "volume":0.17,
 }

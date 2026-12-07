@@ -10,7 +10,7 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":0.9980499,
+  "duration":0.5010431,
   "exportDir":"",
   "name":"Step_Ice",
   "parent":{
@@ -22,5 +22,5 @@
   "resourceVersion":"2.0",
   "sampleRate":44100,
   "soundFile":"Step_Ice.wav",
-  "volume":0.04,
+  "volume":0.07,
 }

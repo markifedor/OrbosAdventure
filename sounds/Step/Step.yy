@@ -22,5 +22,5 @@
   "resourceVersion":"2.0",
   "sampleRate":44100,
   "soundFile":"Step.wav",
-  "volume":0.83,
+  "volume":0.46,
 }

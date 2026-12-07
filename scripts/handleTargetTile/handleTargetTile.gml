@@ -66,7 +66,8 @@ function handleTargetTile(controller, player, ingorePosTargetTileEquivalence=fal
         var killsOnIn = getTileProperty("killsOnIn", targetTile, overlayExists, targetOverlayTile);
         if (!is_undefined(killsOnIn) and killsOnIn){
             is_dying = true;
-            play_room_sfx(Hurt, pos[0]*room_width, pos[1]*room_height, 1, 1, 100, true);
+            audio_play_sound(HurtSpike, 100, false, 1, 0, random_range(0.9, 1.1));
+            handleSlimingIn(controller, player);
         }
         
         var splitsOnIn = props[$ "splitsOnIn"];
@@ -75,7 +76,7 @@ function handleTargetTile(controller, player, ingorePosTargetTileEquivalence=fal
             if (is_undefined(directionAllowSplit)){
                 show_error($"Mirror shard at {targetTilePos} does not have a direction.", true);
             }
-            play_room_sfx(Split, pos[0]*room_width, pos[1]*room_height, 1, 1, 100, true);
+            audio_play_sound(Split, 100, false);
             
             copyAllPlayerProperties(player, other_player);
             
@@ -115,7 +116,7 @@ function handleTargetTile(controller, player, ingorePosTargetTileEquivalence=fal
         if (!is_undefined(causesFieryEffect) and causesFieryEffect){
             if (!player.is_fiery){
                 player.is_fiery = true;
-                play_room_sfx(CatchFire, targetTilePos[0]*room_width, targetTilePos[1]*room_height, 1, 1, 50);
+                audio_play_sound(BecomeFiery, 50, false);
             }
         }
         
@@ -123,8 +124,8 @@ function handleTargetTile(controller, player, ingorePosTargetTileEquivalence=fal
         if (player.steps > 0 and overlayExists and !is_undefined(overlayProps[$ "finish"]) and overlayProps[$ "finish"]){
             controller.roomFinished = true;
             targetTile = variable_clone(targetTile);
-            props[$ "convertOnIn"] = overlayProps[$ "convertOnIn"]
-                        play_room_sfx(LevelComplete, pos[0]*room_width, pos[1]*room_height, 1, 1, 255);
+            props[$ "convertOnIn"] = overlayProps[$ "convertOnIn"];
+            audio_play_sound(LevelComplete, 255, false);
         }
         
         var convertOnInFiery = getTileProperty("convertOnInFiery", targetTile, overlayExists, targetOverlayTile);
@@ -135,12 +136,12 @@ function handleTargetTile(controller, player, ingorePosTargetTileEquivalence=fal
             }
             readInCSVTile(controller, convertOnInFiery, targetTilePos[0], targetTilePos[1]);
             if (overlayExists and targetOverlayTile[$ "name"] == "iced"){
-                play_room_sfx(Melt, targetTilePos[0]*room_width, targetTilePos[1]*room_height, 1, 1, 75, true);
+                audio_play_sound(Melt, 75, false);
             }
             if (targetTile[$ "name"] == "shallow water"){
-                play_room_sfx(Evaporate, targetTilePos[0]*room_width, targetTilePos[1]*room_height, 1, 1, 75, true);
+                audio_play_sound(Evaporate, 75, false);
             }
-            handleTargetTile(controller, player);
+            handleTargetTile(controller, player, true);
             return;
         }
         
@@ -170,7 +171,7 @@ function handleConvertOnIn(controller, player){
         if (!is_undefined(convertOnIn)){
             readInCSVTile(controller, convertOnIn, targetTilePos[0], targetTilePos[1]);
             if (targetTile[$ "name"] == "shallow water"){
-                play_room_sfx(Suck, targetTilePos[0]*room_width, targetTilePos[1]*room_height, 1, 1.6, 80);
+                audio_play_sound(Suck, 80, false, 1, 0, random_range(0.95, 1.05));
             }
             
             tileVars = getTile(controller, player.targetTilePos);
@@ -180,41 +181,38 @@ function handleConvertOnIn(controller, player){
 
 function handleSlimingIn(controller, player){
     with (player) {
-        if (typeof(targetOverlayTile) == "struct"){
-            overlayExists = true;
-        }
-        
+        var _tileVars         = getTile(controller, targetTilePos);
+        var _targetTile       = _tileVars[0];
+        var _overlayExists    = _tileVars[2];
+        var _targetOverlay    = _tileVars[3];
+
         var slimedIn;
         if (is_fiery){
-            slimedIn = getTileProperty("slimedInFiery", targetTile, overlayExists, targetOverlayTile);
+            slimedIn = getTileProperty("slimedInFiery", _targetTile, _overlayExists, _targetOverlay);
         }
-        else{
-            slimedIn = getTileProperty("slimedIn", targetTile, overlayExists, targetOverlayTile);
+        else {
+            slimedIn = getTileProperty("slimedIn", _targetTile, _overlayExists, _targetOverlay);
         }
-        
-        var newOverlayTileCode = "L";
-        if (is_fiery){
-            newOverlayTileCode = "B";
-        }
-        
+
+        var newOverlayTileCode = is_fiery ? "B" : "L";
         var newOverlayTile = controller._csv_to_tile_struct[$ newOverlayTileCode];
-        
-        if (overlayExists and targetOverlayTile[$ "name"] == newOverlayTile[$ "name"]){
+
+        if (_overlayExists and _targetOverlay[$ "name"] == newOverlayTile[$ "name"]){
             return;
         }
-        
-        if(!is_undefined(slimedIn) and slimedIn){
+
+        if (!is_undefined(slimedIn) and slimedIn){
             controller.overlayTiles[# targetTilePos[0], targetTilePos[1]] = newOverlayTile;
             currentOverlayTile = controller.overlayTiles[# targetTilePos[0], targetTilePos[1]];
             tilemap_set(controller._overlay_tilemap_id, getTileLook(currentOverlayTile), targetTilePos[0], targetTilePos[1]);
+
             if (newOverlayTileCode == "L"){
-                play_room_sfx(Plop, targetTilePos[0]*room_width, targetTilePos[1]*room_height, 1, 1, 200);
+                audio_play_sound(Plop, 75, false, 1, 0, random_range(0.95, 1.05));
             }
-            if (newOverlayTileCode == "B"){
-                play_room_sfx(CatchFire, targetTilePos[0]*room_width, targetTilePos[1]*room_height, 1, 1, 200);
+            else if (newOverlayTileCode == "B"){
+                audio_play_sound(PlopFire, 75, false, 1, 0, random_range(0.95, 1.05));
             }
-            
-            // If this tile just caught fire while other_player is standing/bumping on it, trigger tile entry on them
+
             if (newOverlayTileCode == "B" and other_player.in_use and !other_player.is_travelling and array_equals(other_player.pos, targetTilePos)){
                 var _prevTarget = other_player.targetTilePos;
                 other_player.targetTilePos = targetTilePos;

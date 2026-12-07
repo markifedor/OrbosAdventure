@@ -32,13 +32,8 @@ function drawSlimeMeter(player=noone, has_other_meter=false, is_left=false, step
     var startBackgroundAnimation = 0.5;
     if (animProgress >= startBackgroundAnimation){
         var backgroundAnimProgress = (animProgress-startBackgroundAnimation)*(1+startBackgroundAnimation);
-        var backgroundSizeDiff = 5*sin(1/8*pi+backgroundAnimProgress*pi);
-        if (diff > 0){
-            backgroundSize += backgroundSizeDiff;
-        }
-        if (diff < 0) {
-            backgroundSize -= backgroundSizeDiff;
-        }   
+        var backgroundSizeDiff = sign(diff)*min(5, abs(diff))*5*sin(1/8*pi+backgroundAnimProgress*pi);
+        backgroundSize += backgroundSizeDiff;
     }
     
     var orboColors = getOrboColors(player);

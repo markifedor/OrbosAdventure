@@ -1,6 +1,6 @@
 {
   "$GMSound":"v2",
-  "%Name":"CatchFire",
+  "%Name":"Death",
   "audioGroupId":{
     "name":"audiogroup_default",
     "path":"audiogroups/audiogroup_default",
@@ -10,9 +10,9 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":0.5041497,
+  "duration":0.19020408,
   "exportDir":"",
-  "name":"CatchFire",
+  "name":"Death",
   "parent":{
     "name":"Sounds",
     "path":"folders/Sounds.yy",
@@ -21,6 +21,6 @@
   "resourceType":"GMSound",
   "resourceVersion":"2.0",
   "sampleRate":44100,
-  "soundFile":"CatchFire.wav",
-  "volume":0.13,
+  "soundFile":"Death.wav",
+  "volume":0.33,
 }

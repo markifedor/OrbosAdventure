@@ -120,11 +120,15 @@ player.ready = true
 // Set water creation alarm
 waterCreateInterval = game_get_speed(gamespeed_fps)*5;
 
+
+audio_master_gain(2.5);
+
 // Create the reverb effect and attach it to the main audio bus
 cave_reverb = audio_effect_create(AudioEffectType.Reverb1);
 cave_reverb.size = 0.75;   // 0.0 to 1.0 (room/cave size)
 cave_reverb.damp = 0.4;    // 0.0 to 1.0 (high-frequency damping)
 cave_reverb.mix  = 0.35;   // 0.0 (dry) to 1.0 (100% wet)
+cave_reverb.gain = 0.8;
 
 audio_bus_main.effects[0] = cave_reverb;
 

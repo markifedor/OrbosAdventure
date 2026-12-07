@@ -10,7 +10,7 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":0.9980499,
+  "duration":0.69138324,
   "exportDir":"",
   "name":"Melt",
   "parent":{
@@ -22,5 +22,5 @@
   "resourceVersion":"2.0",
   "sampleRate":44100,
   "soundFile":"Melt.wav",
-  "volume":0.14,
+  "volume":0.11,
 }

@@ -55,8 +55,8 @@
         "properties": {
             "overlay": true,
             "finish": true,
-            "convertOnIn": "wL",
-            "convertOnInFiery": "OL"
+            "convertOnIn": "w",
+            "convertOnInFiery": "O"
         }
     },
     "f": {

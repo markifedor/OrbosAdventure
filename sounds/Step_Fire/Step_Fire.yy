@@ -22,5 +22,5 @@
   "resourceVersion":"2.0",
   "sampleRate":44100,
   "soundFile":"Step_Fire.wav",
-  "volume":0.16,
+  "volume":0.09,
 }

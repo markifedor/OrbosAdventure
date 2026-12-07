@@ -22,5 +22,5 @@
   "resourceVersion":"2.0",
   "sampleRate":44100,
   "soundFile":"Plop.wav",
-  "volume":0.09,
+  "volume":0.04,
 }

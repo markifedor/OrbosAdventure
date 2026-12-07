@@ -55,7 +55,7 @@ function move_to_tile(controller, player) {
             is_slipping = false;
             move_duration = 20;
             
-            play_room_sfx(Bonk, pos[0]*room_width, pos[1]*room_height, 1, 1, 40, true);
+            audio_play_sound(Bonk, 40, false, 1, 0, random_range(0.9, 1.1));
             return true;
         }
         
@@ -105,7 +105,7 @@ function move_to_tile(controller, player) {
                 move_duration = 4;
             }
             else {
-                play_room_sfx(Step_Ice, pos[0]*room_width, pos[1]*room_height, 2.4, 1, 30, true);
+                audio_play_sound(Step_Ice, 30, false, 1, 0, random_range(0.9, 1.1));
                 pos_curve_channel = "iceMoveStart";
                 is_slipping = true;
                 move_duration = 8;
@@ -156,9 +156,9 @@ function update_tile_movement(controller, player) {
         if (move_timer == 1){
             if (is_slipping){}
             else if (is_fiery){
-                play_room_sfx(Step_Fire, pos[0]*room_width, pos[1]*room_height, random(.6)+1.2, 1, 30, true);
+                audio_play_sound(Step_Fire, 30, false, 1, 0, random_range(0.95, 1.05));
             } else {
-                play_room_sfx(Step, pos[0]*room_width, pos[1]*room_height, random(.6)+1, 1, 30, true);   
+                audio_play_sound(Step, 30, false, 1, 0, random_range(0.95, 1.05));
             }
         }
         

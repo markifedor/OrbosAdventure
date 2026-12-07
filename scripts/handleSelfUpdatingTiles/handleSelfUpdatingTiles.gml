@@ -55,11 +55,11 @@ function handleSelfUpdatingTiles(controller){
                     tilemap_set(_tilemap_id, getTileLook(convertedTile), _gx, _gy);
                     
                     if (convertTo = "D"){
-                        play_room_sfx(DoorRaise, _gx*room_width, _gy*room_height, 1, 1, 30);
+                        audio_play_sound(DoorRaise, 30, false);
                     }
                     
                     if (convertTo = "d"){
-                        play_room_sfx(DoorLower, _gx*room_width, _gy*room_height, 1, 1, 30);
+                        audio_play_sound(DoorLower, 30, false);
                     }
                 }    
             }

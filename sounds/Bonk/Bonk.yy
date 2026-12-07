@@ -10,7 +10,7 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":0.54530615,
+  "duration":0.5090476,
   "exportDir":"",
   "name":"Bonk",
   "parent":{
@@ -22,5 +22,5 @@
   "resourceVersion":"2.0",
   "sampleRate":44100,
   "soundFile":"Bonk.wav",
-  "volume":0.53,
+  "volume":0.23,
 }

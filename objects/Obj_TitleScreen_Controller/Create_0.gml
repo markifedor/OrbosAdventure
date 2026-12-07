@@ -10,3 +10,6 @@ off_length = game_get_speed(gamespeed_fps) div 3;
 isTextOn = true;
 
 alarm[0] = flash_interval;
+
+audio_play_sound(Ambience_Water, 12, true);
+audio_play_sound(Ambience_Canyon, 12, true);

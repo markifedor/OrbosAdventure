@@ -22,5 +22,5 @@
   "resourceVersion":"2.0",
   "sampleRate":48000,
   "soundFile":"DoorRaise.wav",
-  "volume":0.4,
+  "volume":0.23,
 }
