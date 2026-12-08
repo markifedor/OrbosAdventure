@@ -5,3 +5,6 @@ if (room == DefaultRoom){
 if(!roomFinished){
     room_restart();
 }
+else {
+    reset_pressed_when_finished = true;
+}

@@ -2,7 +2,7 @@
   "$GMSprite":"v2",
   "%Name":"spr_tileset_canyon",
   "bboxMode":0,
-  "bbox_bottom":191,
+  "bbox_bottom":219,
   "bbox_left":0,
   "bbox_right":735,
   "bbox_top":0,
@@ -12,16 +12,14 @@
   "edgeFiltering":false,
   "For3D":false,
   "frames":[
-    {"$GMSpriteFrame":"v1","%Name":"90408a23-f2a8-4d60-a9f7-bdb13c4a5f14","name":"90408a23-f2a8-4d60-a9f7-bdb13c4a5f14","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"d281d114-e686-4426-b6f7-ed9372483b0e","name":"d281d114-e686-4426-b6f7-ed9372483b0e","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":32,
   "gridY":32,
   "height":1024,
   "HTile":false,
   "layers":[
-    {"$GMImageLayer":"","%Name":"03cbc534-669e-4186-8a5e-dec8e16c49f6","blendMode":0,"displayName":"Layer 2","isLocked":false,"name":"03cbc534-669e-4186-8a5e-dec8e16c49f6","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
-    {"$GMImageLayer":"","%Name":"7722363c-24f0-4184-b925-5ebc91f56821","blendMode":0,"displayName":"default","isLocked":false,"name":"7722363c-24f0-4184-b925-5ebc91f56821","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
-    {"$GMImageLayer":"","%Name":"8b099a81-4504-4cf5-b0d6-ea6e9b3f8aeb","blendMode":0,"displayName":"Layer 1","isLocked":false,"name":"8b099a81-4504-4cf5-b0d6-ea6e9b3f8aeb","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
+    {"$GMImageLayer":"","%Name":"c0601ab8-25b9-4f0c-a76a-5e5aafc5fbd1","blendMode":0,"displayName":"default","isLocked":false,"name":"c0601ab8-25b9-4f0c-a76a-5e5aafc5fbd1","opacity":100.0,"resourceType":"GMImageLayer","resourceVersion":"2.0","visible":true,},
   ],
   "name":"spr_tileset_canyon",
   "nineSlice":null,
@@ -71,8 +69,8 @@
     "tracks":[
       {"$GMSpriteFramesTrack":"","builtinName":0,"events":[],"inheritsTrackColour":true,"interpolation":1,"isCreationTrack":false,"keyframes":{"$KeyframeStore<SpriteFrameKeyframe>":"","Keyframes":[
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
-                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"90408a23-f2a8-4d60-a9f7-bdb13c4a5f14","path":"sprites/spr_tileset_canyon/spr_tileset_canyon.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
-              },"Disabled":false,"id":"a10fb284-764d-4917-941f-88aee4b1b2d4","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"d281d114-e686-4426-b6f7-ed9372483b0e","path":"sprites/spr_tileset_canyon/spr_tileset_canyon.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"077ba405-bc17-4072-b86d-c422f998ef0d","IsCreationKey":false,"Key":0.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
     "visibleRange":null,

@@ -163,5 +163,10 @@
             "blockMovement": true,
             "createsWaterDir": "^"
         }
+    },
+    "V": {
+        "name": "void",
+        "look": 160,
+        "properties": {}
     }
 }

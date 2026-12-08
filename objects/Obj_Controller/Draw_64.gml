@@ -76,7 +76,7 @@ if (room != DefaultRoom){
        }
     
        if (roomNum < 10){
-           tilemap_set(_overlay_tilemap_id, getTileIdOfDigit(roomNumOnes), roomLabelTileCoords[0], roomLabelTileCoords[1]);
+           tilemap_set(_overlay_tilemap_id, getTileIdOfDigit(roomNumOnes, false, player.is_fiery or copyPlayer.is_fiery), roomLabelTileCoords[0], roomLabelTileCoords[1]);
        }
        else { 
             draw_sprite_part_ext(
@@ -95,12 +95,16 @@ if (room != DefaultRoom){
     }
     
     if (roomFailed) {
-        displayTextWithOverlay("Failure. Press R to restart.")
+        displayTextWithOverlay("Failure. Press R to restart.");
     }
     
     if (roomFinished) {
-        displayTextWithOverlay("Success! Press F to continue.")
-    }    
+        var finishedText = "Success! Press F to continue.";
+        if (reset_pressed_when_finished){
+            finishedText += "\n Press Y if you really want to restart the level."
+        }
+        displayTextWithOverlay(finishedText);
+    }
 }
 else {
     displayTextWithOverlay("You beat all the levels in this beta! Thanks for playing! \n\n Press R to go to level 1. \n\n Press B and input a room number to go to any level");

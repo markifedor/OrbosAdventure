@@ -35,11 +35,27 @@ function handleSelfUpdatingTiles(controller){
                     shouldConvert = !shouldConvert;
                     convertTo = props[$ "convertOnNotStepCount"];
                     
-                    if (shouldConvert and playerExists and array_equals(player.targetTilePos, [_gx, _gy])){
+                    if (shouldConvert and playerExists and (array_equals(player.targetTilePos, [_gx, _gy]) or (array_equals(player.pos, [_gx, _gy]) and player.is_wall_bumping))){
+                        player.is_moving = false;
+                        player.is_wall_bumping = false;
+                        player.is_slipping = false;
+                        ds_queue_clear(player.moveBuffer);
                         player.targetTilePos = player.pos_before_move;
+                        player.dir = [
+                            player.pos_before_move[0] - player.pos[0],
+                            player.pos_before_move[1] - player.pos[1]
+                        ];
                         move_to_tile(controller, player);
-                    } else if (shouldConvert and copyPlayerExists and array_equals(copyPlayer.targetTilePos, [_gx, _gy])){
+                    } else if (shouldConvert and copyPlayerExists and (array_equals(copyPlayer.targetTilePos, [_gx, _gy]) or (array_equals(copyPlayer.pos, [_gx, _gy]) and copyPlayer.is_wall_bumping))){
+                        copyPlayer.is_moving = false;
+                        copyPlayer.is_wall_bumping = false;
+                        copyPlayer.is_slipping = false;
+                        ds_queue_clear(copyPlayer.moveBuffer);
                         copyPlayer.targetTilePos = copyPlayer.pos_before_move;
+                        copyPlayer.dir = [
+                            copyPlayer.pos_before_move[0] - copyPlayer.pos[0],
+                            copyPlayer.pos_before_move[1] - copyPlayer.pos[1]
+                        ];
                         move_to_tile(controller, copyPlayer);
                     }
                 }
@@ -51,7 +67,7 @@ function handleSelfUpdatingTiles(controller){
                     var convertedTile = tiles[# _gx, _gy];
                     var convertedProps = convertedTile[$ "properties"];
                     
-                    tilemap_set(_overlay_tilemap_id, getTileIdOfDigit(convertedProps[$ "stepCount"], convertedProps[$ "stepCountVisible"]), _gx, _gy);  
+                    tilemap_set(_overlay_tilemap_id, getTileIdOfDigit(convertedProps[$ "stepCount"], convertedProps[$ "stepCountVisible"], player.is_fiery or copyPlayer.is_fiery), _gx, _gy);  
                     tilemap_set(_tilemap_id, getTileLook(convertedTile), _gx, _gy);
                     
                     if (convertTo = "D"){

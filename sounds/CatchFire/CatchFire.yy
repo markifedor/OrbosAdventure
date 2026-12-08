@@ -1,6 +1,6 @@
 {
   "$GMSound":"v2",
-  "%Name":"PlopFire",
+  "%Name":"CatchFire",
   "audioGroupId":{
     "name":"audiogroup_default",
     "path":"audiogroups/audiogroup_default",
@@ -12,7 +12,7 @@
   "conversionMode":0,
   "duration":0.5041497,
   "exportDir":"",
-  "name":"PlopFire",
+  "name":"CatchFire",
   "parent":{
     "name":"Sounds",
     "path":"folders/Sounds.yy",
@@ -21,6 +21,6 @@
   "resourceType":"GMSound",
   "resourceVersion":"2.0",
   "sampleRate":44100,
-  "soundFile":"PlopFire.wav",
+  "soundFile":"CatchFire.wav",
   "volume":0.11,
 }

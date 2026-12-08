@@ -31,8 +31,10 @@ if (!is_moving and steps > 1) {
 _draw_y = y + _y_offset;
 
 var outlineSize;
-if (radius < 8) { outlineSize = 1; }
-else { outlineSize = 2; }
+if (radius <= 6) { outlineSize = 1; }
+else if (radius <= 12) { outlineSize = 2; }
+else if (radius <= 15) { outlineSize = 3; }
+else { outlineSize = 4; }
 
 var _max_scale = 1 + (squishiness * 2);
 var _max_radius = ceil((radius + outlineSize) * _max_scale);
@@ -73,15 +75,19 @@ var _circle_y = _bottom_y - radius;
 var _prec = (radius > 16) ? radius : 16;
 if (_prec > 300) { _prec = 300; }
 
-// Draw outline ring
-draw_set_alpha(0.7);
-draw_set_color(draw_outline_color);
-draw_circle_ring(_center_x, _circle_y, radius, radius + outlineSize, _prec);
+// Draw Body
+draw_circle_gradient_alpha(_center_x, _circle_y, radius, draw_main_color, 0.95, draw_outer_color, 0.8, true, 0.3, _prec);
+var highlight_color = color_shift_hsv(draw_main_color, -10, -100, 100);
+draw_circle_gradient_alpha(_center_x, _circle_y-radius*4/5, radius/4, highlight_color, 0.6, highlight_color, 0, false, .2, _prec);
 
-draw_set_alpha(1);
-draw_circle_gradient_alpha(_center_x, _circle_y, radius, draw_main_color, 0.9, draw_outer_color, 0.85, 0.45, _prec);
 gpu_set_blendmode(bm_normal);
 
+// Draw outline ring
+draw_set_alpha(0.8);
+draw_set_colour(draw_outline_color);
+draw_circle_ring(_center_x, _circle_y, radius-(outlineSize div 2), radius + outlineSize, _prec);
+
+draw_set_alpha(1);
 draw_set_circle_precision(16);
 
 if (array_equals(dir, [ 1, 0])) { face_rot = 90;  }
@@ -91,6 +97,9 @@ if (array_equals(dir, [ 0,-1])) { face_rot = 180; }
 
 // Integer Y anchor for face sprite
 var face_y = _bottom_y - (radius * 2 div 3);
+if (radius < 8){
+    face_y = _bottom_y - radius;
+}
 
 draw_sprite_ext(face_sprite, 0, _center_x, face_y, 1, 1, face_rot, c_white, 1);
 

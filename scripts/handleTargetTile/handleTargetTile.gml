@@ -210,7 +210,7 @@ function handleSlimingIn(controller, player){
                 audio_play_sound(Plop, 75, false, 1, 0, random_range(0.95, 1.05));
             }
             else if (newOverlayTileCode == "B"){
-                audio_play_sound(PlopFire, 75, false, 1, 0, random_range(0.95, 1.05));
+                audio_play_sound(CatchFire, 75, false, 1, 0, random_range(0.95, 1.05));
             }
 
             if (newOverlayTileCode == "B" and other_player.in_use and !other_player.is_travelling and array_equals(other_player.pos, targetTilePos)){

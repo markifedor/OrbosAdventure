@@ -76,6 +76,7 @@ roomLabelTileCoords = undefined;
 room_jump_debug_on = false;
 room_jump_input_buffer = "";
 
+reset_pressed_when_finished = false;
 
 if (room == DefaultRoom){
     return;

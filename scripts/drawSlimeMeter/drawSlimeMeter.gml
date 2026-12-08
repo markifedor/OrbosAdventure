@@ -32,7 +32,7 @@ function drawSlimeMeter(player=noone, has_other_meter=false, is_left=false, step
     var startBackgroundAnimation = 0.5;
     if (animProgress >= startBackgroundAnimation){
         var backgroundAnimProgress = (animProgress-startBackgroundAnimation)*(1+startBackgroundAnimation);
-        var backgroundSizeDiff = sign(diff)*min(5, abs(diff))*5*sin(1/8*pi+backgroundAnimProgress*pi);
+        var backgroundSizeDiff = diff*5*sin(1/8*pi+backgroundAnimProgress*pi);
         backgroundSize += backgroundSizeDiff;
     }
     

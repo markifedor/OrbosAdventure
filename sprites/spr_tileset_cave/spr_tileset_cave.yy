@@ -2,7 +2,7 @@
   "$GMSprite":"v2",
   "%Name":"spr_tileset_cave",
   "bboxMode":0,
-  "bbox_bottom":254,
+  "bbox_bottom":219,
   "bbox_left":0,
   "bbox_right":661,
   "bbox_top":0,

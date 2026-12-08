@@ -21,7 +21,7 @@ if (is_dying) {
 }
 
 // Proccess inputs and add to buffer
-if (!controller.roomFinished and !controller.roomFailed and ds_queue_size(moveBuffer) < 3) {
+if (ds_queue_size(moveBuffer) < 2 and !controller.roomFinished and !controller.roomFailed) {
     if (keyboard_check_released(ord("D")) or keyboard_check_released(vk_right)) {
         ds_queue_enqueue(moveBuffer, [1, 0]);
     }
@@ -43,11 +43,15 @@ var currentTile = controller.tiles[# pos[0], pos[1]];
 var props = currentTile[$ "properties"];
 
 // Update move animation
-if(is_moving){
+if (is_moving){
     update_tile_movement(controller, id);
-    if(!is_moving and pos != pos_before_move){
+    if (!is_moving and !array_equals(pos, pos_before_move)){
+        // Re-fetch currentTile AFTER pos has updated!
+        var landedTile  = controller.tiles[# pos[0], pos[1]];
+        var landedProps = landedTile[$ "properties"];
+
         // Only update pos_before_move if tile you're on is safe
-        if (is_undefined(currentTile[$ "properties"][$ "convertOnNotStepCount"])){
+        if (is_undefined(landedProps[$ "convertOnNotStepCount"]) and is_undefined(landedProps[$ "convertOnStepCount"])){
             pos_before_move = pos;
         }
         was_fiery_before_move = is_fiery;
