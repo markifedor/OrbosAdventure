@@ -2,6 +2,7 @@ if (!in_use){ return; }
 
 if (steps <= 0) {
     if (radius <= 0){
+        handleSlimingIn(controller, id);
         if (in_use == true){
             audio_play_sound(Death, 100, false, 1, 0, random_range(0.9, 1.1));
         }

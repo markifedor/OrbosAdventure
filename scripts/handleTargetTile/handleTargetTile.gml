@@ -67,7 +67,6 @@ function handleTargetTile(controller, player, ingorePosTargetTileEquivalence=fal
         if (!is_undefined(killsOnIn) and killsOnIn){
             is_dying = true;
             audio_play_sound(HurtSpike, 100, false, 1, 0, random_range(0.9, 1.1));
-            handleSlimingIn(controller, player);
         }
         
         var splitsOnIn = props[$ "splitsOnIn"];
