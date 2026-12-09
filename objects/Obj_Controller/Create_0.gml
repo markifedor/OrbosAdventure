@@ -122,7 +122,7 @@ player.ready = true
 waterCreateInterval = game_get_speed(gamespeed_fps)*5;
 
 
-audio_master_gain(2.5);
+audio_master_gain(10);
 
 // Create the reverb effect and attach it to the main audio bus
 cave_reverb = audio_effect_create(AudioEffectType.Reverb1);
